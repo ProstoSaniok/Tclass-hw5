@@ -1,93 +1,53 @@
 # homework4 - web API
 
+## Домашнее задание 4 - использование Web API
 
+Мы подходим к завершению изучения "чистого" JS и хотелось как-то подытожить то, что мы изучили, а также потренироваться в исследовании новых вещей, что может пригодиться, например, на хакатонах и в целом в разработке.
 
-## Getting started
+Это задание будет творческим, конкретных требований по тому, что именно нужно реализовать (как было в предыдущих заданиях), нет. Предлагаем вам познакомиться с Web API - изучить существующие по [ссылке](https://developer.mozilla.org/ru/docs/Web/API), выбрать тот, который понравится, или с которым хотелось поработать (может, вы что-то слышали о конкретных интерфейсах, или в целом о возможностях веб-браузера и хотели сделать что-то своё). 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Далее приведем более конкретные требования:
+- Объем приложения может быть любым, но как минимум 2 страницы (допустим, лендинг приложения и сама основная часть)
+- Необходимо взять хотя бы 1 API (можно больше) из [списка](https://developer.mozilla.org/ru/docs/Web/API) и использовать его в своем приложении
+- В данном задании fetch не считается за использование web API
+- После взятия в работу, этот файл нужно переименовать и завести свой README, в котором будет описано, почему вы выбрали этот API и что представляет из себя ваше приложение, какие возможности у него есть и какие web API использовались в его разработке, дополнительно можно указать всё, что считаете нужным.
+- Проект создать и поддерживать при помощи `npm (npm init, npm install)`
+- При желании и необходимости, можно пользоваться библиотеками npm (например, библиотеки компонентов, хелперы для каких-то действий и так далее), кроме выбранного web API - его вы должны вызывать без библиотеки, пользоваться функциями, указанными в документации (пример: библиотека для 3D threeJS под капотом использует WebGL API, просто создать приложение только с этой библиотекой будет недостаточно. А вызывать конкретные функции WebGL API без библиотеки можно.)
+- Просьба: не пользоваться агентами для выполнения домашнего задания. Сгенерированный код видно (и по внешнему виду приложения это понятно), можно консультироваться с LLM для понимания отдельных моментов языка, разбора документации, написанию небольших, но сложных участков кода. Просто попросить агента "сделай мне то-то и то-то" не пойдет, это домашнее задание направлено на развитие способности исследовать документацию и творчески подходить к разработке.
+- Если используете API, помеченное колбой (experimental), обязательно отметьте это в README
+- **Дополнительно (не обязательно):** написать unit-тесты для проекта, можно использовать библиотеку Jest или Vitest
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Примеры приложений, которые можно реализовать (если берёте что-то из тем ниже, отпишитесь в чат, чтобы темы не повторялись):
+1. Canvas 2D: 2D игра
+2. Canvas 2D: примитивная рисовалка (Paint)
+3. Canvas 2D: частицы или фейерверк по клику - массив частиц с гравитацией и затуханием (следуют за указателем мыши, например)
+4. WebGL: вращающийся куб - простая 3D сцена, вращение куба мышью
+5. Web Animations API: плавные анимации карточек, перемешивание и переворот в игре "Мемори"
+6. Web Audio API: пианино в браузере - клавиши на экране и через клавиатуру, у каждой клавиши своя "частота". Можно реализовать всего 12 клавиш (одну октаву), при желании можно больше
+7. Web Audio API: драм-машина (барабаны) или секвенсор - сетка 8х16, опционально загрузка семплов или по умолчанию барабаны на секвенсоре
+8. Web Audio API + Canvas: визуализатр музыки (эквалайзер, столбики) - можно под константный mp3 файл или с возможностью загрузить файл или принять звук с микрофона
+9. Media Capture and Streams API, Canvas 2D, HTML Media Element, File API: фотобудка с фильтрами - видео с камеры и снимок или загружаемый файл фото, фильтры - ч/б, сепия, инверсия цветов
+10. Media Recorder API: Диктофон - Запись голоса, прослушивание и скачивание записи, при желании список записей
+11. Screen Capture API, Media Recorder API: Запись экрана - кнопка "Начать", "Остановить" и ссылка для скачивания записи
+12. Broadcast Channel: Чат между двумя вкладками. Отправляется сообщение в одной вкладке - его видно в другой, и обратно
+13. Broadcast Channel: Игра в крестики-нолики, где каждый игрок сидит в своей вкладке браузера. Обе вкладки открывают одну и ту же страницу. Первая открытая вкладка играет за X, вторая за O, все следующие становятся зрителями и только смотрят на игру.
+14. WebRTC: Видеочат peer-to-peer, должна быть возможность подключаться по локальной сети, при желании можно разобраться с видеочатом по глобальной сети (см. STUN-сервер)
+15. Web Speech API, Speech Recognition: Голосовой помощник или ввод текста через голос. Для голосового помощника можно создать несколько команд, например, "сделай фон красным", "покажи картинку" и тд. Голосовой помощник реализуется просто как набор команд, не ИИ
+16. SpeechSynthesis, Translator: Говорящий переводчик или чтение текста. Ввести текст, нажать кнопку, получить Выбор голоса, скорости и высоты. Примечание: Translator поддерживается Chrome, но его использование может быть ограничено из России. Если с ним не получится, не обязательно его использовать
+17. Canvas, DeviceOrientation API: Игра "Лабиринт с шариком" на телефоне. Наклон телефона катит шарик по Canvas. Либо другая игра/анимация на ваш вкус
+18. Geolocation API, Device Orientation API(если будет мобильная версия): "Где я?" Показать текущие координаты, расстояние от школы/офиса Т-Банка, ссылку на Яндекс.Карты с геолокацией, если использовать на телефоне - добавить компас со стрелкой
+19. Notifications API, Page Visibility (Видимость страницы) API: Pomodoro Timer [(что это?)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0), уведомление по окончании и при начале таймера, Page Visibility нужен для того, чтобы справиться с проблемой того, что браузер "троттлит" setInterval(), если уйти с вкладки (то есть setInterval срабатывает не раз в секунду и ломается таймер). С помощью PageVisibility можно отслеживать событие ухода/возвращения на страницу и вызывать функцию, которая будет "догонять" настоящий таймер
+20. HTML Drag and Drop API: канбан-доска (колонки ToDo, Specification, Developing, Done) - перетаскивание задач из одной колонки в другую. Или список задач с возможностью изменения приоритета с помощью перетаскивания (переместить снизу вверх или сверху вниз, зажав блок с задачей)
+21. IndexedDB, [Origin Private File System](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) (для более сложного варианта): Блокнот с сохранениями между сессиями. В более сложном варианте заметки сохраняются и загружаются из файлов на компьютере
+22. Web Crypto API: Генератор паролей и проверка файлов. Два режима - генератор паролей с настройкой длины и наборов символов, и проверка файла на копию - выбрать файл, получить его SHA-256, сравнить с эталоном
+23. IntersectionObserver: Бесконечная лента - отображение большого количества карточек товаров (например), допустим, по 10-20 штук, при скролле появляется кнопка "загрузить еще" и при ее нажатии отображается еще 10-20 карточек - или при доскролливании до конца автоматически подгружаются следующие карточки, как, например, на сайтах многих магазинов - альтернатива обычной пагинации
+24. Intl API: Склонения и форматы. Отображение количества, например, задач, в правильном склонении (1 задача, 2 задачи, 5 задач), отображение цен с валютами разных стран, конвертация даты в текстовый формат (например, 15.11.2026 - 15 ноября 2026). Постарайтесь придумать тему для приложения, где можно объединить все эти отображения
+25. Media Session API: плеер, управляемый из "шторки" телефона или (для MacOS) в виджете "сейчас играет" -  на странице список из 3–5 треков, подсветка текущего, кнопки play/pause и переход по клику на трек. В системном медиаплеере (шторка Android, Control Center macOS, «Сейчас играет» Windows) отображается название, исполнитель, обложка и прогресс текущего трека; кнопки «вперёд/назад» и перемотка в виджете управляют плеером на странице.
+26. EyeDropper API, Clipboard API: На странице выводится контент, желательно красочный (картинки, например). При нажатии на кнопку "пипетка" можно ткнуть по любому пикселю страницы и получить HEX/RGB, скопировать в буфер обмена и сохранить последние 10 запросов цвета в историю.
+27. Web Workers API, Canvas 2D: Фрактал, который не вешает вкладку. Реализовать форму для отрисовки фрактала Мандельброта - глубина итераций, цветовая палитра, кнопка "Пересчитать". Также на странице должно быть поле текстового ввода. При нажатии "Пересчитать" до отрисовки должна быть возможность что-то вводить в поле [(Пример аналогичного приложения)](https://math.hws.edu/eck/js/mandelbrot/MB.html)
 
-## Add your files
+Примечания:
+- Камера, микрофон, геолокация, уведомления и MIDI работают только по https или на localhost. Если открыть файл как file://, они не заработают. Поможет любой локальный сервер: Live Server в VS Code или npx serve.
+- Speech Recognition, Web MIDI и File System Access надёжно работают только в Chrome или Edge.
+- DeviceOrientation проверяют на телефоне. На iOS для датчиков нужно отдельное разрешение через DeviceOrientationEvent.requestPermission().
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.education.tbank.ru/t-class-2026/frontend/templates/homework4-web-api.git
-git branch -M master
-git push -uf origin master
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.education.tbank.ru/t-class-2026/frontend/templates/homework4-web-api/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

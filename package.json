@@ -1,0 +1,8 @@
+{
+  "name": "soundspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "pack-audio": "node scripts/pack-audio.mjs"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SoundSpace — Библиотека</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/library.css">
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/library.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <a class="wordmark" href="./index.html">SoundSpace</a>
+        <nav class="navigation" aria-label="Страницы">
+          <a href="./index.html">Редактор</a>
+          <a href="./library.html" aria-current="page">Библиотека</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell page">
+      <h1 class="library-title">Мои атмосферы</h1>
+      <p class="status" id="library-status" role="status"></p>
+      <div class="library-grid" id="atmospheres"></div>
+    </main>
+
+    <template id="atmosphere-card">
+      <article class="atmosphere-card">
+        <span class="atmosphere-color" aria-hidden="true"></span>
+        <h2 class="atmosphere-title"></h2>
+        <p class="source-count"></p>
+        <div class="card-actions">
+          <a class="button open-atmosphere">Открыть</a>
+          <button class="icon-button remove-atmosphere" type="button">
+            <span class="trash-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

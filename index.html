@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SoundSpace — Редактор</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/editor.css">
+    <script defer src="./assets/audio/clips.js"></script>
+    <script defer src="./js/sounds.js"></script>
+    <script defer src="./js/audio.js"></script>
+    <script defer src="./js/storage.js"></script>
+    <script defer src="./js/editor.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <h1 class="wordmark">SoundSpace</h1>
+        <nav class="navigation" aria-label="Страницы">
+          <a href="./index.html" aria-current="page">Редактор</a>
+          <a href="./library.html">Библиотека</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell page">
+      <div class="editor-layout">
+        <div class="editor-sidebar">
+          <section aria-labelledby="catalog-heading">
+            <h2 class="catalog-title" id="catalog-heading">Источники</h2>
+            <div class="catalog-buttons" id="catalog"></div>
+          </section>
+          <section class="source-controls" id="source-controls" aria-labelledby="source-name" hidden>
+            <div class="source-controls-heading">
+              <h3 id="source-name"></h3>
+              <button class="icon-button" id="remove-source" type="button" aria-label="Удалить источник">
+                <span class="trash-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <label for="source-volume">Громкость источника</label>
+            <input id="source-volume" type="range" min="0" max="1" step="0.01">
+          </section>
+        </div>
+
+        <section class="scene" id="scene" aria-label="Звуковое пространство">
+          <div class="listener">
+            <span class="listener-icon" aria-hidden="true"></span>
+            <span class="listener-label">Слушатель</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="editor-controls">
+        <button class="button primary-button playback-button" id="playback" type="button" disabled>
+          <span class="playback-icon" aria-hidden="true"></span>
+          <span id="playback-label">Играть</span>
+        </button>
+        <div class="master-control">
+          <label for="master-volume">Громкость</label>
+          <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+        </div>
+        <button class="button save-button" id="open-save" type="button">Сохранить</button>
+      </div>
+      <p class="status" id="editor-status" role="status"></p>
+    </main>
+
+    <dialog class="save-dialog" id="save-dialog" aria-labelledby="save-heading">
+      <form id="save-form">
+        <h2 id="save-heading">Сохранить атмосферу</h2>
+        <label for="atmosphere-name">Название</label>
+        <input id="atmosphere-name" type="text" required autofocus>
+        <p class="status" id="save-status" role="status"></p>
+        <div class="dialog-actions">
+          <button class="button" id="cancel-save" type="button">Отмена</button>
+          <button class="button primary-button" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
